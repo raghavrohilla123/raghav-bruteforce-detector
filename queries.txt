@@ -1,0 +1,6 @@
+("Failed password" OR "Accepted password")
+| rex "from (?<ip>\S+)"
+| stats count(eval(searchmatch("Failed password"))) as failed,
+        count(eval(searchmatch("Accepted password"))) as success 
+        by ip
+| where failed > 3 AND success > 0
